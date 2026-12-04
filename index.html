@@ -125,3 +125,41 @@
  <h2 data-i="help_title">Help</h2>
  <p data-i="help_txt">Emergency: 112 • Disaster helpline: 1070. Use the red SOS button for a request, or the assistant for guidance.</p>
 </section>
+
+<footer>
+ <div><b>🌀 CYCLONE GUARD AI</b><br><small data-i="f_about">Prototype decision-support system for cyclone evacuation.</small></div>
+ <div><a href="dashboard/dashboard.html">Dashboard</a> <a href="disaster-map/disaster-map.html">Disaster Map</a> <a href="evacuation-planner/evacuation-planner.html">Planner</a> <a href="route-monitoring/route-monitoring.html">Routes</a> <a href="village-management/village-management.html">Villages</a> <a href="emergency-reports/emergency-reports.html">Reports</a></div>
+ <div><a target="_blank" rel="noopener" href="https://mausam.imd.gov.in">IMD</a> <a target="_blank" rel="noopener" href="https://ndma.gov.in">NDMA</a> <a target="_blank" rel="noopener" href="https://sachet.ndma.gov.in">SACHET</a> <a href="#help">Contact</a> <a href="#home">Privacy</a> <a href="#home">Terms</a></div>
+</footer>
+
+<button id="chatBtn" class="fab left" aria-label="AI assistant">🤖</button>
+<button id="sosBtn" class="fab sos" aria-label="SOS">SOS</button>
+
+<div id="chat" class="panel left" hidden>
+ <div class="ph"><b data-i="ai_title">Help assistant</b><button class="x" data-close="chat">✕</button></div>
+ <div id="chatLog" class="chatlog"></div>
+ <div class="sugg" id="sugg"></div>
+ <form id="chatForm"><input id="chatIn" placeholder="Ask…" autocomplete="off"><button class="btn">➤</button></form>
+</div>
+
+<div id="sos" class="panel right" hidden>
+ <div class="ph"><b data-i="sos_title">Emergency request</b><button class="x" data-close="sos">✕</button></div>
+ <form id="sosForm">
+  <select id="sType"><option value="Cyclone emergency">Cyclone emergency</option><option>Flood emergency</option><option>Trapped person</option><option>Medical emergency</option><option>Rescue assistance</option></select>
+  <input id="sLoc" placeholder="Address / village / location">
+  <input id="sNum" type="number" min="1" placeholder="Number of people">
+  <textarea id="sDesc" placeholder="Describe the emergency"></textarea>
+  <input id="sTel" placeholder="Phone (10 digits)">
+  <p id="sErr" class="err"></p>
+  <button class="btn sosb" data-i="sos_send">Submit request</button>
+ </form>
+ <ol id="status" hidden></ol>
+ <small data-i="sos_note">Prototype: requests are saved only in this browser and are NOT sent to a rescue team. In danger, call 112 now.</small>
+</div>
+
+<div id="video" class="modal" hidden><div class="glass"><button class="x" data-close="video">✕</button><p data-i="vid_txt">No verified briefing video is connected. Watch official briefings on the IMD and NDMA websites.</p></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="home/home.js"></script>
+</body>
+</html>
