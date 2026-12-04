@@ -214,7 +214,7 @@ CYCLONE-EMERGENCY-SHELTER/
 
 ---
 
-# 🚀 08. HOW TO RUN THE PROJECT
+# 🚀 08. HOW TO RUN THE PROJECTS
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=00F7FF&width=550&lines=Ready+to+Explore+Our+Project%3F;Follow+These+Simple+Steps!" />
 
