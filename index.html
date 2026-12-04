@@ -1,57 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CYCLONE GUARD AI – Every Life Matters. Every Second Counts.</title>
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-    <link rel="stylesheet" href="home/home.css" />
-  </head>
-  <body>
-    <nav class="nav">
-      <a class="logo" href="#home">🌀 CYCLONE <b>GUARD</b> AI</a>
-      <button id="menuBtn" class="menu" aria-label="Menu">☰</button>
-      <ul id="links">
-        <li><a href="#home" data-i="n_home">Home</a></li>
-        <li><a href="#how" data-i="n_about">About</a></li>
-        <li>
-          <a href="disaster-map/disaster-map.html" data-i="n_map"
-            >Disaster Map</a
-          >
-        </li>
-        <li>
-          <a href="shelter-management/shelter-management.html" data-i="n_shel"
-            >Shelters</a
-          >
-        </li>
-        <li><a href="#alerts" data-i="n_safe">Safety &amp; Alerts</a></li>
-        <li><a href="#help" data-i="n_help">Help</a></li>
-      </ul>
-      <div class="right">
-        <a href="home/gov-login.html" class="btn ghost" data-i="login"
-          >Official Login</a
-        >
-        <a href="dashboard/dashboard.html" class="btn" data-i="signup"
-          >Sign Up</a
-        >
-        <select id="lang" aria-label="Language">
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="gu">ગુજરાતી</option>
-          <option value="mr">मराठी</option>
-          <option value="bn">বাংলা</option>
-          <option value="ta">தமிழ்</option>
-          <option value="te">తెలుగు</option>
-          <option value="kn">ಕನ್ನಡ</option>
-          <option value="ml">മലയാളം</option>
-          <option value="or">ଓଡ଼ିଆ</option>
-          <option value="pa">ਪੰਜਾਬੀ</option>
-          <option value="as">অসমীয়া</option>
-        </select>
-      </div>
-    </nav>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYCLONE GUARD AI – Every Life Matters. Every Second Counts.</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="home/home.css">
+</head>
+<body>
+<nav class="nav">
+ <a class="logo" href="#home">🌀 CYCLONE <b>GUARD</b> AI</a>
+ <button id="menuBtn" class="menu" aria-label="Menu">☰</button>
+ <ul id="links">
+  <li><a href="#home" data-i="n_home">Home</a></li>
+  <li><a href="#how" data-i="n_about">About</a></li>
+  <li><a href="disaster-map/disaster-map.html" data-i="n_map">Disaster Map</a></li>
+  <li><a href="shelter-management/shelter-management.html" data-i="n_shel">Shelters</a></li>
+  <li><a href="#alerts" data-i="n_safe">Safety &amp; Alerts</a></li>
+  <li><a href="#help" data-i="n_help">Help</a></li>
+ </ul>
+ <div class="right">
+  <a href="home/gov-login.html" class="btn ghost" data-i="login">Official Login</a>
+  <a href="dashboard/dashboard.html" class="btn" data-i="signup">Sign Up</a>
+  <select id="lang" aria-label="Language">
+   <option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option><option value="mr">मराठी</option>
+   <option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option>
+   <option value="ml">മലയാളം</option><option value="or">ଓଡ଼ିଆ</option><option value="pa">ਪੰਜਾਬੀ</option><option value="as">অসমীয়া</option>
+  </select>
+ </div>
+</nav>
+
+<header id="home" class="hero">
+ <div class="storm"></div>
+ <div class="hero-l">
+  <h1><span data-i="h1">Every Life Matters.</span><br>Every <span id="typed" class="typed"></span><i class="cursor">|</i></h1>
+  <p data-i="intro">Cyclone Guard AI helps villagers, disaster officers and rescue teams plan evacuation: find risky areas, match people to shelters, watch road conditions and choose the safest routes.</p>
+  <div class="btns">
+   <a href="#monitor" class="btn glow" data-i="b_explore">Explore Platform</a>
+   <button class="btn cyan" id="checkSafety" data-i="b_safe">Check My Safety</button>
+   <a href="shelter-management/shelter-management.html" class="btn ghost" data-i="b_shel">Find Safe Shelter</a>
+  </div>
+  <div id="safetyOut" class="glass out" hidden></div>
+ </div>
+ <div class="hero-r">
+  <div class="radar"><i></i></div>
+  <div class="glass fl f1"><b data-i="warnlvl">Warning level</b><br><span class="dot grey"></span> <span data-i="notconn">Not connected to a live source</span><br><small>Source: IMD / NDMA / SACHET</small></div>
+  <div class="glass fl f2"><b data-i="wx">Weather</b><br><span data-i="unavail">Unavailable – no verified live feed connected</span></div>
+  <div class="glass fl f3"><b data-i="near">Nearby shelter</b> <small>(<span data-i="sim">simulated</span>)</small><br>Govt High School<br>Remaining: <b>1,300</b> / 1,500</div>
+ </div>
+</header>
