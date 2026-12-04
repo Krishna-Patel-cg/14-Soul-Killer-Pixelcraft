@@ -19,7 +19,7 @@
 
 ---
 
-# 🌍 01. INTRODUCTION
+# 🌍 01. INTRODUCTION PART
 
 <img align="right" width="280" src="https://media.giphy.com/media/3o7TKsQ8UQ4l4LhGz6/giphy.gif" />
 
