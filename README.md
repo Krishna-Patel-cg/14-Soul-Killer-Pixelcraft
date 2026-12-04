@@ -251,7 +251,7 @@ Our project can be enhanced with the following technologies in the future:
 
 ---
 
-# 🏆 10. OUR MISSION
+# 🏆 10. OUR MISSION 
 
 <div align="center">
 
