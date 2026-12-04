@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard – CYCLONE GUARD AI</title>
+
+<link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<nav class="nav"><a class="logo" href="../index.html"><svg class="lg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 4c5 0 8 4 6 8M12 20c-5 0-8-4-6-8M4 12c0-5 4-8 8-6M20 12c0 5-4 8-8 6"/></svg>CYCLONE <b>GUARD</b> AI</a><button id="menuBtn" class="menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><ul id="links"><li><a href="../index.html">Home</a></li><li><a href="../dashboard/dashboard.html" style="color:#13BCE8">Dashboard</a></li><li><a href="../disaster-map/disaster-map.html">Map</a></li><li><a href="../village-management/village-management.html">Villages</a></li><li><a href="../shelter-management/shelter-management.html">Shelters</a></li><li><a href="../evacuation-planner/evacuation-planner.html">Planner</a></li><li><a href="../route-monitoring/route-monitoring.html">Routes</a></li><li><a href="../emergency-reports/emergency-reports.html">Reports</a></li><li><a href="../home/gov-login.html">Official Login</a></li></ul></nav>
+<main class="sec"><h2>Dashboard</h2><small class="sim">Data is stored in your browser's LocalBase and shared by all pages.</small>
+<div class="grid4" id="cards"></div><div class="glass" style="margin-top:14px"><h3>Evacuation progress</h3><div class="bar" style="height:16px"><i id="prog" style="background:#22c55e;width:0"></i></div><p id="progTxt"></p></div><div class="glass" style="margin-top:14px"><h3>Shelter occupancy chart</h3><div id="chart"></div></div><div class="glass" style="margin-top:14px"><h3>Emergency alerts</h3><div id="alerts"></div></div><div class="grid4" style="margin-top:14px"><a class="glass" href="../disaster-map/disaster-map.html"> Disaster Map</a><a class="glass" href="../village-management/village-management.html"> Villages</a><a class="glass" href="../shelter-management/shelter-management.html"> Shelters</a><a class="glass" href="../evacuation-planner/evacuation-planner.html"> Planner</a><a class="glass" href="../route-monitoring/route-monitoring.html"> Routes</a><a class="glass" href="../emergency-reports/emergency-reports.html"> Reports</a></div>
+<div class="glass" style="margin-top:14px"><h3>API console</h3>
+<div class="tools"><select id="am"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select><input id="ap" value="/api/summary" style="flex:1;min-width:200px"><button class="btn" id="ago">Send</button></div>
+<div class="tools" id="presets"></div><textarea id="ab" rows="2" placeholder='JSON body, e.g. {"st":"blocked"}' style="width:100%"></textarea>
+<pre id="ares" class="pre">Response appears here.</pre><div id="ahist" class="note2"></div></div>
+</main>
+<script src="../backend/db.js"></script>
+<script src="../backend/api.js"></script>
+<script src="dashboard.js"></script>
+</body></html>

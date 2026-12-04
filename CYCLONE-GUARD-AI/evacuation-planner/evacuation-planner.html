@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evacuation Planner – CYCLONE GUARD AI</title>
+
+<link rel="stylesheet" href="evacuation-planner.css"></head>
+<body>
+<nav class="nav"><a class="logo" href="../index.html"><svg class="lg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 4c5 0 8 4 6 8M12 20c-5 0-8-4-6-8M4 12c0-5 4-8 8-6M20 12c0 5-4 8-8 6"/></svg>CYCLONE <b>GUARD</b> AI</a><button id="menuBtn" class="menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><ul id="links"><li><a href="../index.html">Home</a></li><li><a href="../dashboard/dashboard.html">Dashboard</a></li><li><a href="../disaster-map/disaster-map.html">Map</a></li><li><a href="../village-management/village-management.html">Villages</a></li><li><a href="../shelter-management/shelter-management.html">Shelters</a></li><li><a href="../evacuation-planner/evacuation-planner.html" style="color:#13BCE8">Planner</a></li><li><a href="../route-monitoring/route-monitoring.html">Routes</a></li><li><a href="../emergency-reports/emergency-reports.html">Reports</a></li><li><a href="../home/gov-login.html">Official Login</a></li></ul></nav>
+<main class="sec"><h2>Evacuation Planner</h2><small class="sim">Data is stored in your browser's LocalBase and shared by all pages.</small>
+<div class="tools"><select id="vSel"></select><button class="btn" id="auto">Auto-allocate / recalculate all</button><button class="btn sm" id="clear">Clear allocations</button></div><div id="info" class="glass"></div><div class="wrap"><table id="tb"></table></div><div id="rec" class="msg"></div><div class="tools"><select id="pick"></select><input id="amt" type="number" min="1" placeholder="People"><button class="btn" id="approve">Approve allocation</button></div><p id="err" style="color:#ff8a8a"></p>
+</main>
+<script src="../backend/db.js"></script>
+<script src="../backend/api.js"></script>
+<script src="evacuation-planner.js"></script>
+</body></html>

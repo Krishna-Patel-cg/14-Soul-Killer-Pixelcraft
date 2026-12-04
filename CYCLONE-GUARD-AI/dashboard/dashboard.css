@@ -1,0 +1,9 @@
+@import url("../home/home.css");
+.sim{display:block;color:#fb923c;margin-bottom:12px}main.sec{padding-top:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #ffffff1a;text-align:left}
+.tag{padding:2px 9px;border-radius:10px;color:#101D32;font-weight:700;font-size:12px}
+.bar{height:8px;background:#ffffff1a;border-radius:6px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;transition:width .8s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sm{padding:4px 9px;font-size:13px}
+.msg{margin:10px 0;padding:10px;border-radius:10px;background:#13BCE822}.bad{background:#E83F4833}.warn{background:#fb923c33}
+.wrap{overflow-x:auto}
+@media print{.nav,.tools,button{display:none!important}body{background:#fff;color:#000}.glass{border:1px solid #999}}

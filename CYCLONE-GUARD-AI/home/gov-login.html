@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government Services Login – CYCLONE GUARD AI</title>
+<link rel="stylesheet" href="gov-login.css"></head>
+<body>
+<nav class="nav"><a class="logo" href="../index.html"><svg class="lg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 4c5 0 8 4 6 8M12 20c-5 0-8-4-6-8M4 12c0-5 4-8 8-6M20 12c0 5-4 8-8 6"/></svg>CYCLONE <b>GUARD</b> AI</a><button id="menuBtn" class="menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><ul id="links"><li><a href="../index.html">Home</a></li><li><a href="../dashboard/dashboard.html">Dashboard</a></li><li><a href="../disaster-map/disaster-map.html">Map</a></li><li><a href="../village-management/village-management.html">Villages</a></li><li><a href="../shelter-management/shelter-management.html">Shelters</a></li><li><a href="../evacuation-planner/evacuation-planner.html">Planner</a></li><li><a href="../route-monitoring/route-monitoring.html">Routes</a></li><li><a href="../emergency-reports/emergency-reports.html">Reports</a></li><li><a href="../home/gov-login.html" style="color:#13BCE8">Official Login</a></li></ul></nav>
+<div class="wrap">
+ <h1 style="font-size:34px">Government services login</h1>
+ <p>Choose your department. Each service opens the workspace it needs most.</p>
+ <div class="svc" id="svc"></div>
+ <form class="login" id="form" hidden>
+  <h3 id="role" style="margin:0"></h3>
+  <input id="uid" placeholder="" autocomplete="username">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <input id="dist" placeholder="District / unit">
+  <button class="btn" type="submit">Sign in</button>
+  <p id="err" class="err"></p>
+ </form>
+ <p class="note2">Prototype sign-in: no real authentication is performed and nothing is sent to a server. Connect an official government identity system before real use.</p>
+</div>
+<script src="../backend/db.js"></script>
+<script src="../backend/api.js"></script>
+<script src="gov-login.js"></script>
+</body></html>

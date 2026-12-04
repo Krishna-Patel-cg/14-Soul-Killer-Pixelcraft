@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYCLONE GUARD AI – Every Life Matters. Every Second Counts.</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="home/home.css">
+</head>
+<body>
+<nav class="nav">
+ <a class="logo" href="#home"><svg class="lg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 4c5 0 8 4 6 8M12 20c-5 0-8-4-6-8M4 12c0-5 4-8 8-6M20 12c0 5-4 8-8 6"/></svg>CYCLONE <b>GUARD</b> AI</a>
+ <button id="menuBtn" class="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <ul id="links">
+  <li><a href="#home" data-i="n_home">Home</a></li>
+  <li><a href="#how" data-i="n_about">About</a></li>
+  <li><a href="disaster-map/disaster-map.html" data-i="n_map">Disaster Map</a></li>
+  <li><a href="shelter-management/shelter-management.html" data-i="n_shel">Shelters</a></li>
+  <li><a href="#alerts" data-i="n_safe">Safety &amp; Alerts</a></li>
+  <li><a href="#help" data-i="n_help">Help</a></li>
+  <li class="mob"><a href="home/gov-login.html" data-i="login">Official Login</a></li>
+  <li class="mob"><a href="#" id="signupBtn2" data-i="signup">Sign Up</a></li>
+  <li class="mob" id="profLi" hidden><a href="#" id="profBtn2" data-i="prof_t">My profile</a></li>
+ </ul>
+ <div class="right">
+  <select id="lang" aria-label="Language">
+   <option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option><option value="mr">मराठी</option>
+   <option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option>
+   <option value="ml">മലയാളം</option><option value="or">ଓଡ଼ିଆ</option><option value="pa">ਪੰਜਾਬੀ</option><option value="as">অসমীয়া</option>
+  </select>
+  <a href="home/gov-login.html" class="btn ghost" data-i="login">Official Login</a>
+  <button class="btn" id="signupBtn" data-i="signup">Sign Up</button>
+  <button class="prof" id="profBtn" hidden><span class="pav" id="profAv"></span><span id="profName"></span></button>
+ </div>
+</nav>
+
+<header id="home" class="hero">
+ <div class="storm"></div>
+ <div class="hero-l">
+  <h1><span data-i="h1">Every Life Matters.</span><br>Every <span id="typed" class="typed"></span><i class="cursor">|</i></h1>
+  <p data-i="intro">Cyclone Guard AI helps villagers, disaster officers and rescue teams plan evacuation.</p>
+  <div class="btns">
+   <a href="#monitor" class="btn glow" data-i="b_explore">Explore Platform</a>
+   <button class="btn cyan" id="checkSafety" data-i="b_safe">Check My Safety</button>
+   <a href="shelter-management/shelter-management.html" class="btn ghost" data-i="b_shel">Find Safe Shelter</a>
+  </div>
+  <div id="safetyOut" class="glass out" hidden></div>
+ </div>
+ <div class="hero-r">
+  <div class="cyc">
+   <video class="hv" id="hv" autoplay muted loop playsinline preload="metadata"><source src="assets/videos/cyclone.mp4" type="video/mp4"></video>
+   <svg class="scanner" viewBox="-100 -100 200 200"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#13BCE8" stop-opacity="0"/><stop offset="1" stop-color="#13BCE8" stop-opacity=".55"/></linearGradient></defs>
+    <g fill="none" stroke="#13BCE8" stroke-opacity=".45"><circle r="32"/><circle r="64"/><circle r="96"/><path d="M-100 0H100M0-100V100"/><path stroke-dasharray="2 4" d="M-70-70L70 70M70-70L-70 70"/></g>
+    <g class="sweep"><path d="M0 0L96 0A96 96 0 0 0 68-68z" fill="url(#sw)"/><path d="M0 0H96" stroke="#7df3ff" stroke-width="1.5"/></g></svg><div id="blips"></div>
+  </div>
+  <div class="glass fl f4" id="scanBox"><b data-i="scan_t">Live scan</b><div id="scanTxt"></div><ul id="scanList"></ul>
+  <div class="slg"><span><i class="dot g"></i> <span data-i="sc_g"></span></span><span><i class="dot y"></i> <span data-i="sc_y"></span></span><span><i class="dot r"></i> <span data-i="sc_r"></span></span></div></div>
+  <div class="glass fl f1" id="f1"></div>
+  <div class="glass fl f2"><b data-i="wx">Weather</b><br><span data-i="loadw">Loading live weather…</span></div>
+  <div class="glass fl f3" id="f3"></div>
+ </div>
+</header>
+
+<section id="alerts" class="sec">
+ <div class="ticker"><div><span data-i="tick"></span></div></div>
+ <div class="banner">
+  <div><h2 data-i="a_title">Emergency Alert Centre</h2><p data-i="a_txt"></p><p><b data-i="lvl_hi">Highest alert level</b>: <b id="lvlBanner"></b></p></div>
+  <a class="btn" href="#monitor" data-i="a_view">View risk map</a>
+ </div>
+ <div class="grid4">
+  <div class="glass lvl"><span class="dot g"></span><b data-i="l_g">Green – Safe</b></div>
+  <div class="glass lvl"><span class="dot y"></span><b data-i="l_y">Yellow – Be Alert</b></div>
+  <div class="glass lvl"><span class="dot o"></span><b data-i="l_o">Orange – Be Prepared</b></div>
+  <div class="glass lvl"><span class="dot r"></span><b data-i="l_r">Red – Take Action</b></div>
+ </div>
+</section>
+
+<section id="monitor" class="sec">
+ <h2 data-i="m_title">India Weather Monitoring</h2>
+ <div class="cols">
+  <div class="glass">
+   <h3 data-i="c_map">Interactive India map</h3>
+   <div id="map"></div>
+   <div class="lgd"><span><i class="dot g"></i> <span data-i="l_g"></span></span><span><i class="dot y"></i> <span data-i="l_y"></span></span><span><i class="dot r"></i> <span data-i="l_r"></span></span></div>
+   <small data-i="mapnote"></small>
+   <div id="alertCtl" class="tools" hidden></div>
+  </div>
+  <div class="glass">
+   <h3 data-i="c_sat">Satellite &amp; Radar</h3>
+   <div class="tabs" id="tabs">
+    <button class="on" data-t="sat" data-i="t_sat">Satellite</button><button data-t="cloud" data-i="t_cloud">Cloud</button><button data-t="rain" data-i="t_rain">Rainfall radar</button><button data-t="track" data-i="t_track">Cyclone track</button>
+   </div>
+   <div id="mini"></div>
+   <div class="tl"><button id="plb" aria-label="Play or pause"></button><span id="tlTime"></span></div>
+   <p id="tabTxt" class="note2"></p>
+  </div>
+  <div class="glass">
+   <h3 data-i="c_news">Cyclone guidance centre</h3>
+   <details class="news" open><summary data-i="nw1_t"></summary><p data-i="nw1_b"></p></details>
+   <details class="news"><summary data-i="nw2_t"></summary><p data-i="nw2_b"></p></details>
+   <details class="news"><summary data-i="nw3_t"></summary><p data-i="nw3_b"></p></details>
+   <button class="btn ghost" id="videoBtn" data-i="video">Safety briefing</button>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2 data-i="w_title">Weather &amp; Safety</h2>
+ <div class="strip"><h3 data-i="wx_title">Current weather in major cities</h3><div class="track" id="track"></div></div>
+ <p id="wxSrc" hidden></p>
+ <div class="grid4" id="wxCards"></div>
+ <div class="grid3">
+  <div class="glass sb"><h3 data-i="sb1_t"></h3><ul data-h="sb1_b"></ul></div>
+  <div class="glass sb"><h3 data-i="sb2_t"></h3><ul data-h="sb2_b"></ul></div>
+  <div class="glass sb"><h3 data-i="sb3_t"></h3><ul data-h="sb3_b"></ul></div>
+ </div>
+</section>
+
+<section id="how" class="sec">
+ <h2 data-i="how_title">How it works</h2>
+ <div class="grid4">
+  <div class="glass step"><b>1</b><p data-i="h_1">Monitor cyclone</p></div>
+  <div class="glass step"><b>2</b><p data-i="h_2">Identify dangerous areas</p></div>
+  <div class="glass step"><b>3</b><p data-i="h_3">Allocate safe shelters</p></div>
+  <div class="glass step"><b>4</b><p data-i="h_4">Evacuate safely</p></div>
+ </div>
+ <div class="journey"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#13BCE8" stroke-width="1.8"><path d="M3 11l9-7 9 7v9H3z"/></svg><i class="road"><em><svg width="26" height="26" viewBox="0 0 24 24" fill="#22c55e"><rect x="3" y="6" width="18" height="9" rx="2"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg></em></i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8"><path d="M3 20V9l9-5 9 5v11M9 20v-6h6v6"/></svg></div>
+ <p class="roles" data-i="roles"></p>
+</section>
+
+<section id="trust" class="sec">
+ <h2 data-i="tr_title">Why people trust Cyclone Guard AI</h2>
+ <div class="grid4">
+  <div class="glass"><h3 data-i="tr1_t"></h3><p data-i="tr1_b"></p></div>
+  <div class="glass"><h3 data-i="tr2_t"></h3><p data-i="tr2_b"></p></div>
+  <div class="glass"><h3 data-i="tr3_t"></h3><p data-i="tr3_b"></p></div>
+  <div class="glass"><h3 data-i="tr4_t"></h3><p data-i="tr4_b"></p></div>
+ </div>
+</section>
+
+<section id="help" class="sec">
+ <h2 data-i="help_title">Help</h2>
+ <p data-i="help_txt"></p>
+ <details class="news"><summary data-i="faq1_q"></summary><p data-i="faq1_a"></p></details>
+ <details class="news"><summary data-i="faq2_q"></summary><p data-i="faq2_a"></p></details>
+ <details class="news"><summary data-i="faq3_q"></summary><p data-i="faq3_a"></p></details>
+</section>
+
+<footer class="ft">
+ <div class="ftg">
+  <div><a class="logo" href="#home"><svg class="lg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 4c5 0 8 4 6 8M12 20c-5 0-8-4-6-8M4 12c0-5 4-8 8-6M20 12c0 5-4 8-8 6"/></svg>CYCLONE <b>GUARD</b> AI</a><p data-i="f_about"></p><p class="tagl" data-i="tagline">Every Life Matters. Every Second Counts.</p></div>
+  <div><h4 data-i="f_nav">Platform</h4><a href="dashboard/dashboard.html">Dashboard</a><a href="disaster-map/disaster-map.html">Disaster Map</a><a href="village-management/village-management.html">Villages</a><a href="shelter-management/shelter-management.html">Shelters</a><a href="evacuation-planner/evacuation-planner.html">Evacuation Planner</a><a href="route-monitoring/route-monitoring.html">Route Monitoring</a><a href="emergency-reports/emergency-reports.html">Reports</a></div>
+  <div><h4 data-i="f_emg">Emergency</h4><a class="call" href="tel:112" data-i="f_c112">Call 112</a><a class="call" href="tel:1070" data-i="f_c1070">Call 1070</a><a href="home/gov-login.html" data-i="login">Official Login</a></div>
+  <div><h4 data-i="f_help">Help</h4><a href="shelter-management/shelter-management.html" data-i="f_h1">Find a shelter</a><a href="#" id="fSos" data-i="f_h2">Send an SOS request</a><a href="#" id="fChat" data-i="f_h3">Ask the assistant</a><a href="#help" data-i="help_title">Help</a><a href="#trust" data-i="tr_title">Why people trust us</a></div>
+ </div>
+ <div class="ftb"><span data-i="f_rights"></span><span><a href="#home" data-i="priv">Privacy Policy</a> <a href="#home" data-i="terms">Terms</a></span></div>
+</footer>
+
+<button id="chatBtn" class="pill aib" aria-label="Assistant"><svg width="20" height="20" viewBox="0 0 24 24" fill="#012"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><span data-i="ai_btn">Ask AI</span></button>
+<button id="sosBtn" class="pill sosf" aria-label="SOS"><i class="pulse"></i><span data-i="sos_btn">SOS</span></button>
+
+<div id="chat" class="panel chatp" hidden>
+ <div class="chead"><span class="mini-av big"><svg width="20" height="20" viewBox="0 0 24 24" fill="#012"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><div><b data-i="ai_title">Help assistant</b><small><i class="online"></i> <span data-i="ai_sub"></span></small></div><button class="x" data-close="chat" aria-label="Close">×</button></div>
+ <div id="chatLog" class="chatlog"></div><div class="sugg" id="sugg"></div>
+ <form id="chatForm"><input id="chatIn" autocomplete="off"><button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="#012"><path d="M3 11l18-8-8 18-2-8z"/></svg></button></form>
+</div>
+
+<div id="sos" class="panel sosp" hidden>
+ <div class="shead"><span class="sico">SOS</span><div><b data-i="sos_title">Emergency request</b><small data-i="sos_note"></small></div><button class="x" data-close="sos" aria-label="Close">×</button></div>
+ <p class="calls"><a class="btn sosb" href="tel:112" data-i="f_c112">Call 112</a> <a class="btn ghost" href="tel:1070" data-i="f_c1070">Call 1070</a></p>
+ <p class="q" data-i="sos_h"></p><div id="tiles" class="tiles"><button type="button" class="tile on" data-v="Cyclone emergency"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c5 0 8 4 6 8M12 20c-5 0-8-4-6-8M4 12c0-5 4-8 8-6M20 12c0 5-4 8-8 6"/><circle cx="12" cy="12" r="1.5"/></svg><span data-i="sos_t1"></span></button><button type="button" class="tile" data-v="Flood emergency"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 3s5 5 5 8a5 5 0 0 1-10 0c0-3 5-8 5-8z"/></svg><span data-i="sos_t2"></span></button><button type="button" class="tile" data-v="Trapped person"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M5 21v-5a7 7 0 0 1 14 0v5M3 21h18"/></svg><span data-i="sos_t3"></span></button><button type="button" class="tile" data-v="Medical emergency"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span data-i="sos_t4"></span></button><button type="button" class="tile" data-v="Rescue assistance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg><span data-i="sos_t5"></span></button></div>
+ <input type="hidden" id="sType" value="Cyclone emergency">
+ <form id="sosForm">
+  <div class="locrow"><input id="sLoc" data-ph="sos_loc_ph"><button type="button" class="btn ghost sm" id="sGeo" data-i="sos_geo"></button></div>
+  <input id="sNum" type="number" min="1" data-ph="sos_ppl_ph"><textarea id="sDesc" rows="2" data-ph="sos_desc_ph"></textarea><input id="sTel" inputmode="numeric" maxlength="10" data-ph="sos_tel_ph">
+  <p id="sErr" class="err"></p><button class="btn sosb" data-i="sos_send">Submit request</button>
+ </form>
+ <div id="sDone" class="done" hidden><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><b data-i="sos_done"></b><p><span data-i="sos_id"></span>: <code id="sId"></code></p><p data-i="sos_next"></p><button class="btn ghost" id="sNew" data-i="sos_new"></button></div>
+</div>
+
+<div id="video" class="modal" hidden><div class="glass"><button class="x" data-close="video" aria-label="Close">×</button><h3 data-i="video">Safety briefing</h3><ol data-h="vid_txt"></ol></div></div>
+
+<div id="profile" class="modal" hidden><div class="glass">
+ <button class="x" data-close="profile" aria-label="Close">×</button>
+ <div class="phead"><span class="pav big" id="pAv"></span><div><b id="pName"></b><small id="pSince"></small></div></div>
+ <dl id="pList" class="pl"></dl>
+ <div class="tools"><a class="btn" href="shelter-management/shelter-management.html" data-i="prof_shel">Find my shelter</a><button class="btn ghost" id="pEdit" data-i="prof_edit">Edit</button><button class="btn ghost" id="pRm" data-i="prof_rm">Remove profile</button></div>
+</div></div>
+
+<div id="signup" class="modal" hidden><div class="glass">
+ <button class="x" data-close="signup" aria-label="Close">×</button><h3 id="suTitle" data-i="su_title"></h3>
+ <form id="suForm" class="sf">
+  <label><span data-i="su_name"></span><input id="suName" autocomplete="name"></label>
+  <label><span data-i="su_mob"></span><input id="suMob" inputmode="numeric" maxlength="10" autocomplete="tel"></label>
+  <label><span data-i="su_state"></span><select id="suState"><option value=""></option><option>Gujarat</option><option>Maharashtra</option><option>Goa</option><option>Karnataka</option><option>Kerala</option><option>Tamil Nadu</option><option>Andhra Pradesh</option><option>Odisha</option><option>West Bengal</option><option>Other</option></select></label>
+  <label><span data-i="su_dist"></span><input id="suDist"></label>
+  <label><span data-i="su_vill"></span><input id="suVill"></label>
+  <label class="chk"><input type="checkbox" id="suConsent"> <span data-i="su_consent"></span></label>
+  <p id="suErr" class="err"></p><p id="suOk" class="okk"></p>
+  <button class="btn" id="suBtn" data-i="su_btn">Register</button>
+ </form></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="backend/db.js"></script>
+<script src="backend/api.js"></script>
+<script src="home/home.js"></script>
+</body>
+</html>
