@@ -37,4 +37,93 @@ function typeLoop(){
 //---------- 3. NAVBAR ----------
 $("menuBtn").addEventListener("click", () => $("links").classList.toggle("open"));
 document.querySelectorAll("#links a").forEach(a => a.addEventListener("click", () => $("links").classList.remove("open")));
+// ---------- 4. INTERACTIVE INDIA CYCLONE ALERT MAP ----------
+const map = L.map("map", {minZoom:4, maxBounds:[[2,60],[40,100]]}).setView([21.2,82], 5);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"©️ OpenStreetMap contributors"}).addTo(map);
+const CITIES = [["Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],["Bhubaneswar",20.30,85.82],["Visakhapatnam",17.69,83.22],["Hyderabad",17.39,78.49],["Bengaluru",12.97,77.59],["Ahmedabad",23.02,72.57],["Patna",25.59,85.14],["Guwahati",26.14,91.74],["Thiruvananthapuram",8.52,76.94],["Puri",19.81,85.83]];
+const ZONES = [
+ {id:"kutch",name:"Kutch coast",lat:22.9,lng:69.5,level:"green"},
+ {id:"mumbai",name:"Mumbai coast",lat:19.1,lng:72.8,level:"yellow"},
+ {id:"goa",name:"Goa coast",lat:15.3,lng:73.9,level:"green"},
+ {id:"karnataka",name:"Karnataka coast",lat:13.0,lng:74.8,level:"green"},
+ {id:"kerala",name:"Kerala coast",lat:10.2,lng:76.2,level:"green"},
+ {id:"tamilnadu",name:"Tamil Nadu coast",lat:11.0,lng:80.0,level:"yellow"},
+ {id:"andhra",name:"Andhra coast",lat:16.7,lng:82.2,level:"yellow"},
+ {id:"odisha",name:"Odisha coast",lat:19.8,lng:86.7,level:"red"},
+ {id:"bengal",name:"West Bengal coast",lat:21.8,lng:88.3,level:"yellow"}
+];
+const LEVELS = {green:{color:"#22c55e",label:"Normal"},yellow:{color:"#facc15",label:"Watch"},red:{color:"#E83F48",label:"High alert"}};
+const zoneLayers = {};
+try {
+ const savedLevels=JSON.parse(localStorage.getItem("cg_zone_alerts")||"{}");
+ ZONES.forEach(z=>{if(LEVELS[savedLevels[z.id]]) z.level=savedLevels[z.id];});
+} catch(error) {}
+function drawZones(){
+ Object.values(zoneLayers).forEach(item=>map.removeLayer(item.group));
+ ZONES.forEach(z=>{
+  const info=LEVELS[z.level];
+  const group=L.layerGroup().addTo(map);
+  L.circle([z.lat,z.lng],{radius:65000,color:info.color,weight:1,fillColor:info.color,fillOpacity:.17}).addTo(group);
+  const marker=L.circleMarker([z.lat,z.lng],{radius:12,color:"#ffffff",weight:2,fillColor:info.color,fillOpacity:.98}).addTo(group);
+  marker.bindPopup(`<b>${z.name}</b><br><span style="color:${info.color};font-weight:700">${info.label}</span><br><label>Set alert level: <select onchange="setZoneStatus('${z.id}',this.value)"><option value="green" ${z.level==='green'?'selected':''}>Green – Normal</option><option value="yellow" ${z.level==='yellow'?'selected':''}>Yellow – Watch</option><option value="red" ${z.level==='red'?'selected':''}>Red – High alert</option></select></label>`);
+  zoneLayers[z.id]={group,marker};
+ });
+ buildZoneControls();
+}
+window.setZoneStatus=function(id,level){
+ const zone=ZONES.find(z=>z.id===id); if(!zone||!LEVELS[level]) return;
+ zone.level=level;
+ try {localStorage.setItem("cg_zone_alerts",JSON.stringify(Object.fromEntries(ZONES.map(z=>[z.id,z.level]))));} catch(error) {}
+ drawZones(); zoneLayers[id].marker.openPopup();
+};
+function buildZoneControls(){
+ const host=$("zoneControls");
+ host.innerHTML=ZONES.map(z=>`<label class="zone-control"><span><i class="legend-dot ${z.level}"></i>${z.name}</span><select aria-label="${z.name} alert level" onchange="setZoneStatus('${z.id}',this.value)"><option value="green" ${z.level==='green'?'selected':''}>Green</option><option value="yellow" ${z.level==='yellow'?'selected':''}>Yellow</option><option value="red" ${z.level==='red'?'selected':''}>Red</option></select></label>`).join("");
+}
+drawZones();
+function wxText(code){
+ if (code === 0) return ["sun","Clear"]; if (code <= 3) return ["cloud-sun","Partly cloudy"]; if (code <= 48) return ["cloud-fog","Fog"];
+ if (code <= 57) return ["cloud-drizzle","Drizzle"]; if (code <= 67) return ["cloud-rain","Rain"]; if (code <= 77) return ["snowflake","Snow"];
+ if (code <= 82) return ["cloud-rain","Rain showers"]; return ["cloud-lightning","Thunderstorm"];
+}
+function iconSvg(name){
+ const paths={sun:'<circle cx="24" cy="24" r="8"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9 9l4 4m22 22 4 4M39 9l-4 4M13 35l-4 4"/>',"cloud-sun":'<path d="M15 34h21a8 8 0 0 0 0-16 12 12 0 0 0-23-2 9 9 0 0 0 2 18Z"/><path d="M10 7v5m-7 5h5m0-12 4 4"/>',"cloud-fog":'<path d="M12 27h23a7 7 0 0 0 0-14 11 11 0 0 0-21-2 8 8 0 0 0-2 16Z"/><path d="M8 34h30M12 41h24"/>',"cloud-drizzle":'<path d="M12 26h23a7 7 0 0 0 0-14 11 11 0 0 0-21-2 8 8 0 0 0-2 16Z"/><path d="m17 32-2 5m12-5-2 5m12-5-2 5"/>',"cloud-rain":'<path d="M12 25h23a7 7 0 0 0 0-14 11 11 0 0 0-21-2 8 8 0 0 0-2 16Z"/><path d="m17 31-3 8m13-8-3 8m13-8-3 8"/>',snowflake:'<path d="M24 4v40M7 14l34 20M7 34l34-20M18 9l6-5 6 5m-12 30 6 5 6-5M8 22l-1-8 8-1m18 22 8 1-1-8M8 26l-1 8 8 1m18-22 8-1-1 8"/>',"cloud-lightning":'<path d="M12 27h23a7 7 0 0 0 0-14 11 11 0 0 0-21-2 8 8 0 0 0-2 16Z"/><path d="m26 29-7 10h7l-2 7 9-12h-7l3-5"/>'};
+ return `<svg class="line-icon" viewBox="0 0 48 48" aria-hidden="true">${paths[name]||paths.sun}</svg>`;
+}
+let wxData = null, wxCity = 0;
+function loadWeather(){
+ const la=CITIES.map(c=>c[1]).join(","), lo=CITIES.map(c=>c[2]).join(",");
+ const url="https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,wind_direction_10m,weather_code,visibility&daily=sunrise,sunset&timezone=Asia%2FKolkata";
+ fetch(url).then(r=>r.json()).then(j=>{const arr=Array.isArray(j)?j:[j];wxData={time:arr[0].current.time,list:arr};buildStrip();showCity(0);}).catch(()=>{$("track").innerHTML="<p class='weather-message'>Weather details are temporarily unavailable. Please review the latest IMD bulletin for official warnings.</p>";});
+}
+// ---------- 4b. SCROLLING CITY WEATHER STRIP (live data from Open-Meteo) ----------
+const HI_CITY = {Delhi:"दिल्ली",Mumbai:"मुंबई",Kolkata:"कोलकाता",Chennai:"चेन्नई",Bhubaneswar:"भुवनेश्वर",Visakhapatnam:"विशाखापत्तनम",Hyderabad:"हैदराबाद",Bengaluru:"बेंगलुरु",Ahmedabad:"अहमदाबाद",Patna:"पटना",Guwahati:"गुवाहाटी",Thiruvananthapuram:"तिरुवनंतपुरम",Puri:"पुरी"};
+const HI_COND = {"Clear":"साफ़ आसमान","Partly cloudy":"आंशिक बादल","Fog":"धुंध","Drizzle":"बूंदाबांदी","Rain":"बारिश","Snow":"बर्फबारी","Rain showers":"बारिश की बौछारें","Thunderstorm":"आंधी-तूफ़ान"};
+const DIR_EN = ["North","North-East","East","South-East","South","South-West","West","North-West"];
+const DIR_HI = ["उत्तर","उत्तर-पूर्व","पूर्व","दक्षिण-पूर्व","दक्षिण","दक्षिण-पश्चिम","पश्चिम","उत्तर-पश्चिम"];
+function buildStrip(){
+ const track = $("track");
+ if (!wxData) { track.innerHTML = "<p style='padding:10px 20px'>" + t("loadw") + "</p>"; return; }
+ const hi = lang === "hi";
+ const cards = wxData.list.map((w, i) => {
+  const c = w.current, tx = wxText(c.weather_code);
+  const dir = c.wind_speed_10m < 1 ? t("calm") : (hi ? DIR_HI : DIR_EN)[Math.round(c.wind_direction_10m / 45) % 8];
+  return "<div class='wc' onclick='showCity(" + i + ")'><h4>" + (hi ? HI_CITY[CITIES[i][0]] : CITIES[i][0]) + "</h4>" +
+   "<div class='wg'><div><span class='ic'>" + iconSvg(tx[0]) + "</span><small>" + (hi ? HI_COND[tx[1]] : tx[1]) + "</small></div>" +
+   "<div><span class='ic'>" + iconSvg("sun") + "</span><small>" + c.temperature_2m.toFixed(1) + " °C</small></div>" +
+   "<div><span class='ic'>" + iconSvg("cloud-lightning") + "</span><small>" + dir + "<br>" + c.wind_speed_10m.toFixed(1) + " km/h</small></div>" +
+   "<div><span class='ic'>" + iconSvg("cloud-rain") + "</span><small>" + c.relative_humidity_2m + " %</small></div></div>" +
+   "<a class='fc' target='_blank' rel='noopener' href='https://mausam.imd.gov.in' onclick='event.stopPropagation()'>" + t("fc") + "</a></div>";
+ }).join("");
+ track.innerHTML = cards + cards;
+}
+
+function showCity(i){
+ wxCity = i; buildWeather();
+ if (!wxData) return;
+ const w = wxData.list[i].current, tx = wxText(w.weather_code);
+ document.querySelector(".f2").innerHTML = "<b>" + CITIES[i][0] + "</b><br>" + iconSvg(tx[0]) + " " + tx[1] + ", " + Math.round(w.temperature_2m) + " °C";
+}
+
+
 
