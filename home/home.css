@@ -130,3 +130,86 @@ select {
     background: var(--cy);
     color: #012
 }
+
+.btn.glow {
+    box-shadow: 0 0 18px #E83F4888;
+    animation: glow 2s infinite
+}
+
+@keyframes glow {
+    50% {
+        box-shadow: 0 0 30px #E83F48
+    }
+}
+
+select,
+input,
+textarea {
+    background: #16263e;
+    color: var(--off);
+    border: 1px solid #13BCE855;
+    border-radius: 8px;
+    padding: 8px
+}
+
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+    padding: 60px 24px;
+    min-height: 78vh;
+    overflow: hidden;
+    align-items: center;
+    background: radial-gradient(circle at 75% 40%, #13BCE826, transparent 55%)
+}
+
+.storm {
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(ellipse at 30% 40%, #4a6a9a33, transparent 40%), radial-gradient(ellipse at 70% 60%, #13BCE822, transparent 40%);
+    animation: drift 40s linear infinite
+}
+
+@keyframes drift {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.hero-l,
+.hero-r {
+    position: relative;
+    z-index: 1
+}
+
+.typed {
+    color: var(--cy)
+}
+
+.cursor {
+    animation: blink 1s infinite;
+    color: var(--cy)
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0
+    }
+}
+
+.btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px
+}
+
+.glass {
+    background: #ffffff0f;
+    border: 1px solid #13BCE838;
+    border-radius: 16px;
+    padding: 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 18px #13BCE812
+}
