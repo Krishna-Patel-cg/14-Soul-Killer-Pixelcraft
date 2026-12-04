@@ -124,6 +124,21 @@ function showCity(i){
  const w = wxData.list[i].current, tx = wxText(w.weather_code);
  document.querySelector(".f2").innerHTML = "<b>" + CITIES[i][0] + "</b><br>" + iconSvg(tx[0]) + " " + tx[1] + ", " + Math.round(w.temperature_2m) + " °C";
 }
+//---------- 5. TABS ----------
+let currentTab = "sat";
+function showTab(name){
+ currentTab = name;
+ document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === name));
+ const content={
+  sat:{title:"Reading satellite imagery",copy:t("tab_sat"),art:"<div class='weather-art satellite-art'><span></span><span></span><span></span><b>STORM CLOUD SYSTEM</b></div>"},
+  cloud:{title:"Understanding cloud bands",copy:t("tab_cloud"),art:"<div class='weather-art cloud-art'><i></i><i></i><i></i><b>CLOUD MOVEMENT</b></div>"},
+  rain:{title:"Interpreting rainfall radar",copy:t("tab_rain"),art:"<div class='weather-art radar-art'><i></i><i></i><i></i><b>RAINFALL INTENSITY</b></div>"},
+  track:{title:"Following the cyclone track",copy:t("tab_track"),art:"<div class='weather-art track-art'><i></i><i></i><i></i><b>FORECAST PATH</b></div>"}
+ }[name];
+ $("tabBody").innerHTML = content.art+"<h4>"+content.title+"</h4><p>"+content.copy+"</p><small>For current observations and official forecasts, use the latest IMD bulletin.</small>";
+}
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.t)));
+
 
 
 
