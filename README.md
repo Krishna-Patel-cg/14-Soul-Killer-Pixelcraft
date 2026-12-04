@@ -236,7 +236,7 @@ cd CYCLONE-EMERGENCY-SHELTER
 
 ---
 
-# 🔮 09. FUTURE SCOPE
+# 🔮 09. FUTURE SCOPE  
 
 Our project can be enhanced with the following technologies in the future:
 
