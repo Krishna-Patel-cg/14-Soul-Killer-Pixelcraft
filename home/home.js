@@ -34,3 +34,7 @@ function typeLoop(){
  else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; wait = 300; }
  setTimeout(typeLoop, wait);
 }
+//---------- 3. NAVBAR ----------
+$("menuBtn").addEventListener("click", () => $("links").classList.toggle("open"));
+document.querySelectorAll("#links a").forEach(a => a.addEventListener("click", () => $("links").classList.remove("open")));
+
