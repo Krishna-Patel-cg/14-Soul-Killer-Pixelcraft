@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create Account – CYCLONE GUARD AI</title><link rel="stylesheet" href="signup.css"></head>
+<body>
+<nav class="signup-nav"><a class="brand" href="../index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c9 0 15 7 13 15-1 5-5 8-10 8-4 0-7-3-7-6 0-3 2-5 5-5 2 0 4 2 4 4"/><path d="M24 5C13 5 6 13 8 23c1 7 7 12 14 12 7 0 12-4 12-10 0-5-4-9-9-9"/><path d="M24 35c-4 0-7 2-8 6"/></svg> CYCLONE <b>GUARD</b> AI</a><a href="../index.html">Back to Home</a></nav>
+<main class="signup-wrap"><section class="signup-card"><p class="eyebrow">JOIN CYCLONE GUARD AI</p><h1>Create your account</h1><p class="intro">Create a personal access profile to explore cyclone readiness and safety information.</p>
+<form id="signupForm" novalidate>
+<label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name">
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+<label for="accountType">I am a</label><select id="accountType" name="accountType"><option>Community member</option><option>Volunteer</option><option>Rescue team member</option><option>Government officer</option></select>
+<label for="password">Password</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters">
+<label for="confirmPassword">Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter your password">
+<label class="agree"><input id="agree" type="checkbox" required> I agree to use this platform responsibly and follow official emergency instructions.</label>
+<p id="signupMessage" class="message" role="status" aria-live="polite"></p><button type="submit">Create Account</button>
+</form><p class="account-note">Your account profile is saved in this browser. Do not use a password that you use for another important account.</p><p class="login-link">Already have an official department account? <a href="gov-login.html">Official Login</a></p></section></main>
+<script src="signup.js"></script></body></html>
