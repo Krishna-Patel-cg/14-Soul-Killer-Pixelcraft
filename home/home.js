@@ -21,3 +21,16 @@ function applyLang(){
 }
 $("lang").value = lang;
 $("lang").addEventListener("change", e => { lang = e.target.value; localStorage.setItem("cg_lang", lang); applyLang(); });
+// ---------- 2. TYPING ANIMATION ----------
+const phrases = ["Second Counts","Moment Matters","Warning Matters","Decision Matters","Rescue Matters"];
+let pi = 0, ci = 0, del = false;
+function typeLoop(){
+ const word = phrases[pi], el = $("typed");
+ if (reduce) { el.textContent = word; return; }
+ ci += del ? -1 : 1;
+ el.textContent = word.slice(0, ci);
+ let wait = del ? 50 : 100;
+ if (!del && ci === word.length) { del = true; wait = 1400; }
+ else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; wait = 300; }
+ setTimeout(typeLoop, wait);
+}
