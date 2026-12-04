@@ -281,4 +281,6 @@ Our project can be enhanced with the following technologies in the future:
 
 🚀 AMAN | 💻 AKHILESH | 🎨 KRISHNA | 🎤 DIVYANSHU
 
+प्रकृति के कहर से बचना है तो सावधानी ही हथियार है, तूफ़ान से लड़ने से बेहतर, वक़्त रहते खुद को महफ़ूज़ करना है।
+
 </div>
