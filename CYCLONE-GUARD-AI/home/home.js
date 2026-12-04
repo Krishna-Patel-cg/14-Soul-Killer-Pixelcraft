@@ -21,6 +21,8 @@ Object.assign(TXT.en, {"prof_t": "My profile", "prof_edit": "Edit", "prof_rm": "
 Object.assign(TXT.hi, {"prof_t": "मेरी प्रोफ़ाइल", "prof_edit": "बदलें", "prof_rm": "प्रोफ़ाइल हटाएँ", "prof_shel": "मेरा आश्रय खोजें", "prof_state": "राज्य", "prof_dist": "ज़िला", "prof_vill": "गाँव या शहर", "prof_mob": "मोबाइल", "prof_lang": "भाषा", "prof_since": "पंजीकरण", "prof_rep": "आपके राज्य की चक्रवात रिपोर्ट", "prof_none": "इस राज्य के लिए तटीय रिपोर्ट नहीं", "su_edit": "प्रोफ़ाइल बदलें", "su_save": "बदलाव सहेजें", "su_upd": "प्रोफ़ाइल अपडेट हुई।", "prof_confirm": "इस डिवाइस से अपनी प्रोफ़ाइल हटाएँ?", "su_ok": "पंजीकरण पूरा हुआ। स्वागत है!", "hello": "नमस्ते"});
 Object.assign(TXT.en, {"sc_g": "Normal", "sc_y": "Caution", "sc_r": "Severe"});
 Object.assign(TXT.hi, {"sc_g": "सामान्य", "sc_y": "सावधानी", "sc_r": "गंभीर"});
+Object.assign(TXT.en, {"how_eye": "Simple. Fast. Reliable.", "h_1d": "Live weather and cyclone reports are tracked in one place.", "h_2d": "Risk zones and villages in danger are marked on the map.", "h_3d": "People are matched to shelters with space, never over capacity.", "h_4d": "Safe, open roads are suggested and updated if one floods.", "rt_v": "Villagers", "rt_o": "Officers", "rt_r": "Rescue teams", "role_v": "Get alerts for your area, find your nearest shelter and the safest road to reach it, and send an SOS request if you need help.", "role_o": "See every village and shelter together, allocate people without overfilling any shelter, and re-plan at once when a road floods or a shelter fills up.", "role_r": "See rescue requests with the location, number of people and the emergency type, so the most urgent help can be reached first.", "tr_eye": "Built on honesty", "help_eye": "We are here", "hc_t": "Need help right now?", "hc_b": "In immediate danger, call first. You can also send a written request or ask the assistant.", "cta_t": "Be ready before the storm arrives", "cta_b": "Register your village for cyclone alerts and know your nearest shelter today."});
+Object.assign(TXT.hi, {"how_eye": "सरल। तेज़। भरोसेमंद।", "h_1d": "लाइव मौसम और चक्रवात रिपोर्ट एक ही जगह देखें।", "h_2d": "खतरे वाले क्षेत्र और गाँव नक्शे पर चिह्नित होते हैं।", "h_3d": "लोगों को जगह वाले आश्रयों में भेजा जाता है, क्षमता से ज़्यादा नहीं।", "h_4d": "सुरक्षित खुली सड़कें सुझाई जाती हैं और बाढ़ आने पर बदल जाती हैं।", "rt_v": "ग्रामीण", "rt_o": "अधिकारी", "rt_r": "बचाव दल", "role_v": "अपने क्षेत्र के अलर्ट पाएँ, नज़दीकी आश्रय और वहाँ पहुँचने की सबसे सुरक्षित सड़क जानें, और ज़रूरत पर SOS अनुरोध भेजें।", "role_o": "सभी गाँव और आश्रय एक साथ देखें, किसी आश्रय को ठसाठस भरे बिना लोगों को आवंटित करें, और सड़क डूबने या आश्रय भरने पर तुरंत नई योजना बनाएँ।", "role_r": "स्थान, लोगों की संख्या और आपात स्थिति के प्रकार के साथ बचाव अनुरोध देखें, ताकि सबसे ज़रूरी मदद पहले पहुँचे।", "tr_eye": "ईमानदारी पर आधारित", "help_eye": "हम यहाँ हैं", "hc_t": "अभी मदद चाहिए?", "hc_b": "तुरंत खतरे में हों तो पहले कॉल करें। आप लिखित अनुरोध भेज सकते हैं या सहायक से पूछ सकते हैं।", "cta_t": "तूफ़ान आने से पहले तैयार रहें", "cta_b": "अपने गाँव को चक्रवात अलर्ट के लिए पंजीकृत करें और आज ही अपना नज़दीकी आश्रय जानें।"});
 let lang = localStorage.getItem("cg_lang") || "en";
 function t(k){ return (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k; }
 function applyLang(){
@@ -268,7 +270,7 @@ function scan(){
 
 // ---------- CLOSE SOS / AI WHEN CLICKING ELSEWHERE ON THE PAGE ----------
 document.addEventListener("click", e => {
- if (e.target.closest("#chat, #sos, #chatBtn, #sosBtn, #fSos, #fChat")) return;
+ if (e.target.closest("#chat, #sos, #chatBtn, #sosBtn, #fSos, #fChat, #hSos, #hChat")) return;
  toggle("chat", false); toggle("sos", false);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { toggle("chat", false); toggle("sos", false); } });
@@ -326,7 +328,7 @@ $("suForm").addEventListener("submit", e => {
 function me(){ const id = localStorage.getItem("cg_me"); return id ? CG.all("citizens").find(c => c.id === id) || null : null; }
 function paintProfile(){
  const c = me();
- $("signupBtn").hidden = !!c; $("signupBtn2").parentNode.hidden = !!c; $("profBtn").hidden = !c; $("profLi").hidden = !c;
+ $("ctaSignup").hidden = !!c; $("signupBtn").hidden = !!c; $("signupBtn2").parentNode.hidden = !!c; $("profBtn").hidden = !c; $("profLi").hidden = !c;
  if (!c) return;
  const ini = c.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
  $("profAv").textContent = ini; $("pAv").textContent = ini; $("profName").textContent = c.name.split(/\s+/)[0];
@@ -353,6 +355,20 @@ $("fSos").addEventListener("click", e => { e.preventDefault(); toggle("chat", fa
 $("fChat").addEventListener("click", e => { e.preventDefault(); $("chatBtn").click(); });
 const hv = $("hv"); hv.querySelector("source").addEventListener("error", () => hv.remove());
 buildCtl();
+
+// ---------- NEW SECTIONS: role tabs, call-to-action, help card, reveal on scroll ----------
+document.querySelectorAll("#rtabs button").forEach(b => b.addEventListener("click", () => {
+ document.querySelectorAll("#rtabs button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+ $("roleTxt").dataset.i = b.dataset.r; $("roleTxt").textContent = t(b.dataset.r);
+}));
+$("ctaSignup").addEventListener("click", openSignup);
+$("hSos").addEventListener("click", () => { toggle("chat", false); toggle("sos", true); });
+$("hChat").addEventListener("click", () => $("chatBtn").click());
+document.documentElement.classList.add("js");
+if ("IntersectionObserver" in window) {
+ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12});
+ document.querySelectorAll(".rv").forEach(e => io.observe(e));
+} else { document.querySelectorAll(".rv").forEach(e => e.classList.add("in")); }
 
 // ---------- START ----------
 applyLang(); typeLoop(); loadWeather();
